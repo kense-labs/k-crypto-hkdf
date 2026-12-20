@@ -12,5 +12,8 @@ fn main() {
     var maxout = str(""); assert(crypto_hkdf::expand_key(key, info, 8160, maxout) == 0 && maxout[8128..] == "\x76\xa3\xf7\x8b\xcf\xfe\x95\xfe\xcf\x91\x92\x3c\x22\xad\x6e\xe6\x4d\x48\xa6\xd1\xb9\x81\xd7\xe5\x23\xd5\xc0\xf2\x21\x54\xee\x88");
     crypto_hkdf::release(key); assert(crypto_hkdf::expand_key(key, info, 42, out) == 2 && !key.active && out.len == 43);
     for b in key.prk { assert(b == 0); }
+    var salt65: u8[65] = [1; 65]; var ikm60: u8[60] = [2; 60]; var info40: u8[40] = [3; 40];
+    var k2 = crypto_hkdf::Key { .. }; var o2 = str("");
+    assert(crypto_hkdf::extract(k2, "HKDF-SHA256", salt65[..], ikm60[..]) == 0 && crypto_hkdf::expand_key(k2, info40[..], 64, o2) == 0 && o2.len == 64);
     print("E2E OK");
 }
